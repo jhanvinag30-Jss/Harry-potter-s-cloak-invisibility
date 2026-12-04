@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLOAK — Real-Time Computer Vision Invisibility System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar glass">
+    <div class="brand" data-nav="home" role="button" tabindex="0">
+      <div class="brand-emblem">
+        <span class="brand-ring"></span>
+        <span class="brand-core"></span>
+      </div>
+      <div>
+        <div class="brand-title">CLOAK</div>
+        <div class="brand-subtitle">REAL-TIME CV INVISIBILITY</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="studio">Live Studio</button>
+      <button class="nav-btn" data-page="settings">Settings</button>
+      <button class="nav-btn" data-page="about">About Project</button>
+    </nav>
+
+    <div class="topbar-status">
+      <div id="global-cam-pill" class="status-pill offline">
+        <span class="dot"></span>
+        <span id="global-cam-label">Camera Standby</span>
+      </div>
+      <div id="global-fps-pill" class="status-pill mono">0.0 FPS</div>
+    </div>
+  </header>
+
+  <!-- Global Alert Banner -->
+  <div id="alert-banner" class="alert-banner hidden" role="alert">
+    <span id="alert-message"></span>
+    <button id="alert-close" class="icon-btn" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <main class="main-shell">
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page active">
+      <div class="hero-card glass">
+        <div class="hero-badge">OPTICAL BACKGROUND REPLACEMENT ENGINE</div>
+        <h1 class="hero-title">
+          Vanish in Real Time with <span class="gradient-text">CLOAK</span>
+        </h1>
+        <p class="hero-desc">
+          Inspired by classic illusion craft and powered by real-time computer vision.
+          CLOAK captures your empty environment, segments a chosen cloth in HSV color space,
+          refines edges with morphological filtering and optional MediaPipe human gating, and
+          composites the background live at up to 30 FPS.
+        </p>
+        <div class="hero-actions">
+          <button id="btn-start-experience" class="btn btn-primary btn-lg">
+            <span>Start Experience</span>
+            <span class="btn-arrow">&rarr;</span>
+          </button>
+          <button class="btn btn-ghost btn-lg" data-page-jump="about">
+            Explore Architecture
+          </button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-chip">
+            <span class="metric-val">HSV + Dual-Hue</span>
+            <span class="metric-lbl">Illumination-resilient color segmentation</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-val">25-Frame Median</span>
+            <span class="metric-lbl">Noise-free static background calibration</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-val">Alpha Feathering</span>
+            <span class="metric-lbl">Smooth anti-aliased cloak boundaries</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-header">
+          <h2>How the Technology Works</h2>
+          <p>Five synchronized OpenCV &amp; NumPy stages executed on every webcam frame</p>
+        </div>
+        <div class="pipeline-grid">
+          <article class="pipe-card glass">
+            <div class="pipe-step">01</div>
+            <h3>Background Calibration</h3>
+            <p>
+              Stand outside the frame while CLOAK captures 25 frames and computes a per-pixel
+              median scene to eliminate camera sensor flicker.
+            </p>
+          </article>
+          <article class="pipe-card glass">
+            <div class="pipe-step">02</div>
+            <h3>HSV Color Conversion</h3>
+            <p>
+              Incoming BGR frames are transformed into Hue-Saturation-Value space to isolate
+              cloth chromaticity from shadows and folds.
+            </p>
+          </article>
+          <article class="pipe-card glass">
+            <div class="pipe-step">03</div>
+            <h3>Cloak Segmentation</h3>
+            <p>
+              Dual-range red wrap-around thresholds (0–10 &amp; 170–179) or blue/green presets
+              generate an accurate binary cloak mask.
+            </p>
+          </article>
+          <article class="pipe-card glass">
+            <div class="pipe-step">04</div>
+            <h3>Mask Refinement</h3>
+            <p>
+              Morphological opening/closing, optional MediaPipe person gating, and Gaussian
+              blur produce a clean feathered alpha matte.
+            </p>
+          </article>
+          <article class="pipe-card glass">
+            <div class="pipe-step">05</div>
+            <h3>Live Compositing</h3>
+            <p>
+              Vectorized NumPy blending replaces only the cloak region with stored background
+              pixels, leaving the rest of the room untouched.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Core Capabilities</h2>
+          <p>Built as a modular computer vision studio for real-world testing</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card glass">
+            <h3>Dual &amp; Full-Screen Views</h3>
+            <p>Compare raw webcam input side-by-side against the invisibility composite or expand into full-screen studio output.</p>
+          </div>
+          <div class="feature-card glass">
+            <h3>Live HSV Tuning &amp; Mask Overlay</h3>
+            <p>Adjust Hue, Saturation, Value, and sensitivity in real time with an optional electric-violet mask highlight overlay.</p>
+          </div>
+          <div class="feature-card glass">
+            <h3>Optional MediaPipe Gating</h3>
+            <p>Enable human foreground segmentation to prevent similarly colored posters or furniture in the background from vanishing.</p>
+          </div>
+          <div class="feature-card glass">
+            <h3>Instant PNG &amp; MP4 Capture</h3>
+            <p>Snap lossless screenshots or record processed MP4 videos directly into any local folder you choose.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE 2: LIVE STUDIO ==================== -->
+    <section id="page-studio" class="page">
+      <div class="studio-layout">
+        <!-- Video Workspace -->
+        <div class="studio-stage">
+          <!-- Calibration Prompt Banner -->
+          <div id="calibration-banner" class="calibration-banner glass">
+            <div class="cal-banner-text">
+              <strong>Background Not Calibrated</strong>
+              <span>Step outside the camera view, then click <em>Calibrate Background</em> to lock the empty scene.</span>
+            </div>
+            <div class="cal-banner-actions">
+              <label class="toggle-inline">
+                <input type="checkbox" id="chk-countdown" checked />
+                <span>3s Countdown</span>
+              </label>
+              <button id="btn-banner-calibrate" class="btn btn-primary btn-sm">
+                Calibrate Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Telemetry Bar -->
+          <div class="telemetry-bar glass">
+            <div class="telemetry-item">
+              <span class="t-label">CAPTURE</span>
+              <span id="stat-cap-fps" class="t-value mono">0.0 FPS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">PROCESSING</span>
+              <span id="stat-proc-fps" class="t-value mono">0.0 FPS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">LATENCY</span>
+              <span id="stat-latency" class="t-value mono">0.0 ms</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">CLOAK MASK</span>
+              <span id="stat-coverage" class="t-value mono">0.0%</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="t-label">RESOLUTION</span>
+              <span id="stat-resolution" class="t-value mono">--</span>
+            </div>
+            <div class="telemetry-actions">
+              <button id="btn-toggle-comparison" class="btn btn-ghost btn-sm">
+                Full-Screen Output
+              </button>
+              <button id="btn-browser-fullscreen" class="btn btn-ghost btn-sm" title="Expand Stage">
+                Expand
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Video Grid -->
+          <div id="video-grid" class="video-grid comparison">
+            <!-- Left: Original Feed -->
+            <div id="panel-original" class="video-card glass">
+              <div class="video-card-head">
+                <span class="feed-tag">ORIGINAL WEBCAM FEED</span>
+                <span id="badge-cam-idx" class="mono muted">CAM #0</span>
+              </div>
+              <div class="video-frame-wrap">
+                <img id="img-original" class="video-stream hidden" alt="Original webcam stream" />
+                <div id="placeholder-original" class="video-placeholder">
+                  <div class="pulse-orb"></div>
+                  <p>Start the camera to stream live webcam input</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Processed Feed -->
+            <div id="panel-processed" class="video-card glass">
+              <div class="video-card-head">
+                <span class="feed-tag accent">INVISIBILITY OUTPUT</span>
+                <div class="head-badges">
+                  <span id="badge-rec" class="rec-badge hidden">
+                    <span class="rec-dot"></span>
+                    <span id="rec-timer" class="mono">REC 0.0s</span>
+                  </span>
+                  <span id="badge-effect-state" class="effect-badge">STANDBY</span>
+                </div>
+              </div>
+              <div class="video-frame-wrap">
+                <img id="img-processed" class="video-stream hidden" alt="Processed invisibility stream" />
+                <div id="placeholder-processed" class="video-placeholder">
+                  <div class="pulse-orb purple"></div>
+                  <p>Processed invisibility feed appears here</p>
+                </div>
+
+                <!-- Countdown / Calibration Progress Overlay -->
+                <div id="countdown-overlay" class="stage-overlay hidden">
+                  <div class="countdown-ring">
+                    <span id="countdown-number">3</span>
+                  </div>
+                  <p id="countdown-caption">Step out of the camera frame...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Captures Strip -->
+          <div class="captures-strip glass">
+            <div class="strip-head">
+              <div>
+                <strong>Saved Captures</strong>
+                <span id="strip-output-dir" class="mono muted"></span>
+              </div>
+              <button id="btn-open-settings-dir" class="btn btn-ghost btn-xs" data-page-jump="settings">
+                Change Folder
+              </button>
+            </div>
+            <div id="recent-files-list" class="recent-files-list">
+              <span class="muted">No screenshots or recordings saved in this session yet.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Control Sidebar -->
+        <aside class="studio-controls glass">
+          <div class="control-section">
+            <h3>Camera &amp; Stream</h3>
+            <div class="btn-row">
+              <button id="btn-cam-start" class="btn btn-primary">Start Camera</button>
+              <button id="btn-cam-stop" class="btn btn-danger" disabled>Stop</button>
+            </div>
+            <div class="field-row">
+              <label for="studio-cam-select">Camera Device</label>
+              <div class="inline-select">
+                <select id="studio-cam-select"></select>
+                <button id="btn-refresh-cams" class="btn btn-ghost btn-sm" title="Scan Cameras">
+                  Scan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <h3>Background Calibration</h3>
+            <div class="btn-row">
+              <button id="btn-cal-capture" class="btn btn-secondary">
+                Calibrate Background
+              </button>
+              <button id="btn-cal-clear" class="btn btn-ghost">Reset</button>
+            </div>
+            <div id="bg-preview-box" class="bg-preview-box">
+              <img id="img-bg-preview" class="hidden" alt="Calibrated background preview" />
+              <span id="bg-preview-empty">No calibrated frame stored</span>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <h3>Cloak Color Profile</h3>
+            <div class="color-pills">
+              <button class="color-pill active" data-color="red">
+                <span class="swatch red"></span>Red
+              </button>
+              <button class="color-pill" data-color="blue">
+                <span class="swatch blue"></span>Blue
+              </button>
+              <button class="color-pill" data-color="green">
+                <span class="swatch green"></span>Green
+              </button>
+              <button class="color-pill" data-color="custom">
+                <span class="swatch custom"></span>Custom
+              </button>
+            </div>
+
+            <div class="toggle-list">
+              <label class="switch-row">
+                <span>Invisibility Engine</span>
+                <input type="checkbox" id="chk-invisibility" checked />
+              </label>
+              <label class="switch-row">
+                <span>Mask Debug Overlay</span>
+                <input type="checkbox" id="chk-mask-overlay" />
+              </label>
+              <label class="switch-row">
+                <span>MediaPipe Person Gating</span>
+                <input type="checkbox" id="chk-mediapipe-studio" />
+              </label>
+            </div>
+            <div id="mediapipe-status-note" class="hint-text">Checking MediaPipe...</div>
+          </div>
+
+          <div class="control-section">
+            <h3>Quick Refinement</h3>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Mask Sensitivity</span>
+                <span id="val-studio-sensitivity" class="mono">0.50</span>
+              </div>
+              <input type="range" id="rng-studio-sensitivity" min="0" max="1" step="0.02" value="0.5" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Edge Smoothing</span>
+                <span id="val-studio-smoothing" class="mono">0.65</span>
+              </div>
+              <input type="range" id="rng-studio-smoothing" min="0" max="1" step="0.05" value="0.65" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Blur Intensity</span>
+                <span id="val-studio-blur" class="mono">7 px</span>
+              </div>
+              <input type="range" id="rng-studio-blur" min="1" max="25" step="2" value="7" />
+            </div>
+          </div>
+
+          <div class="control-section">
+            <h3>Screenshot &amp; Video</h3>
+            <div class="btn-row">
+              <button id="btn-screenshot" class="btn btn-ghost">Capture PNG</button>
+              <button id="btn-record-toggle" class="btn btn-secondary">Start REC</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SETTINGS ==================== -->
+    <section id="page-settings" class="page">
+      <div class="page-head">
+        <h2>Calibration &amp; Engine Settings</h2>
+        <p>Fine-tune HSV color segmentation, morphological kernels, camera parameters, and output storage.</p>
+      </div>
+
+      <div class="settings-grid">
+        <!-- HSV Configuration -->
+        <div class="settings-card glass">
+          <div class="card-head-row">
+            <h3>HSV Color Thresholds</h3>
+            <span id="settings-color-badge" class="pill-tag">RED</span>
+          </div>
+
+          <div class="hsv-spectrum-bar" aria-hidden="true"></div>
+
+          <div class="slider-two-col">
+            <div class="slider-group">
+              <div class="slider-label"><span>Hue Min (H1)</span><span id="val-h-min" class="mono">0</span></div>
+              <input type="range" id="rng-h-min" min="0" max="179" value="0" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Hue Max (H1)</span><span id="val-h-max" class="mono">10</span></div>
+              <input type="range" id="rng-h-max" min="0" max="179" value="10" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Saturation Min</span><span id="val-s-min" class="mono">115</span></div>
+              <input type="range" id="rng-s-min" min="0" max="255" value="115" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Saturation Max</span><span id="val-s-max" class="mono">255</span></div>
+              <input type="range" id="rng-s-max" min="0" max="255" value="255" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Value Min</span><span id="val-v-min" class="mono">70</span></div>
+              <input type="range" id="rng-v-min" min="0" max="255" value="70" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Value Max</span><span id="val-v-max" class="mono">255</span></div>
+              <input type="range" id="rng-v-max" min="0" max="255" value="255" />
+            </div>
+          </div>
+
+          <label class="switch-row top-gap">
+            <span>Dual Hue Range (Required for Crimson Red wrap-around)</span>
+            <input type="checkbox" id="chk-dual-range" checked />
+          </label>
+
+          <div id="dual-hue-controls" class="slider-two-col top-gap-sm">
+            <div class="slider-group">
+              <div class="slider-label"><span>Hue 2 Min</span><span id="val-h2-min" class="mono">170</span></div>
+              <input type="range" id="rng-h2-min" min="0" max="179" value="170" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Hue 2 Max</span><span id="val-h2-max" class="mono">179</span></div>
+              <input type="range" id="rng-h2-max" min="0" max="179" value="179" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mask Processing & MediaPipe -->
+        <div class="settings-card glass">
+          <h3>Mask Processing &amp; Segmentation</h3>
+
+          <div class="slider-two-col">
+            <div class="slider-group">
+              <div class="slider-label"><span>Mask Sensitivity</span><span id="val-set-sensitivity" class="mono">0.50</span></div>
+              <input type="range" id="rng-set-sensitivity" min="0" max="1" step="0.02" value="0.5" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Morph Kernel</span><span id="val-kernel" class="mono">5 px</span></div>
+              <input type="range" id="rng-kernel" min="3" max="15" step="2" value="5" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Open Iterations</span><span id="val-open" class="mono">2</span></div>
+              <input type="range" id="rng-open" min="0" max="6" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Close Iterations</span><span id="val-close" class="mono">2</span></div>
+              <input type="range" id="rng-close" min="0" max="6" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Dilate Iterations</span><span id="val-dilate" class="mono">2</span></div>
+              <input type="range" id="rng-dilate" min="0" max="6" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Blur Intensity</span><span id="val-set-blur" class="mono">7 px</span></div>
+              <input type="range" id="rng-set-blur" min="1" max="31" step="2" value="7" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Edge Smoothing</span><span id="val-set-smoothing" class="mono">0.65</span></div>
+              <input type="range" id="rng-set-smoothing" min="0" max="1" step="0.05" value="0.65" />
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <label class="switch-row">
+            <span>Enable MediaPipe Person Segmentation</span>
+            <input type="checkbox" id="chk-mediapipe-settings" />
+          </label>
+          <div id="mp-settings-hint" class="hint-text"></div>
+
+          <div class="slider-two-col top-gap-sm">
+            <div class="slider-group">
+              <div class="slider-label"><span>Person Confidence</span><span id="val-mp-conf" class="mono">0.50</span></div>
+              <input type="range" id="rng-mp-conf" min="0.1" max="0.95" step="0.05" value="0.5" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Person Mask Dilation</span><span id="val-mp-dilate" class="mono">25 px</span></div>
+              <input type="range" id="rng-mp-dilate" min="0" max="80" step="5" value="25" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera & Storage Settings -->
+        <div class="settings-card glass">
+          <h3>Camera &amp; Output Directory</h3>
+
+          <div class="form-grid">
+            <div class="field-row">
+              <label for="set-cam-select">Active Camera</label>
+              <select id="set-cam-select"></select>
+            </div>
+            <div class="field-row">
+              <label for="set-resolution">Stream Resolution</label>
+              <select id="set-resolution">
+                <option value="480p">640 &times; 480 (480p Fast)</option>
+                <option value="720p" selected>1280 &times; 720 (720p HD)</option>
+                <option value="1080p">1920 &times; 1080 (1080p Full HD)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="rng-target-fps">Target Processing FPS (<span id="val-target-fps" class="mono">30</span>)</label>
+              <input type="range" id="rng-target-fps" min="10" max="60" step="5" value="30" />
+            </div>
+            <div class="field-row">
+              <label for="rng-rec-fps">Video Recording FPS (<span id="val-rec-fps" class="mono">24</span>)</label>
+              <input type="range" id="rng-rec-fps" min="10" max="60" step="2" value="24" />
+            </div>
+          </div>
+
+          <label class="switch-row top-gap">
+            <span>Mirror Camera Horizontally</span>
+            <input type="checkbox" id="chk-mirror" checked />
+          </label>
+
+          <hr class="divider" />
+
+          <div class="field-row">
+            <label for="inp-output-dir">Local Output Directory (Screenshots &amp; Videos)</label>
+            <div class="dir-input-row">
+              <input type="text" id="inp-output-dir" placeholder="C:\path\to\outputs" />
+              <button id="btn-apply-dir" class="btn btn-primary btn-sm">Apply</button>
+              <button id="btn-browse-dir" class="btn btn-ghost btn-sm">Browse</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: ABOUT PROJECT ==================== -->
+    <section id="page-about" class="page">
+      <div class="page-head">
+        <h2>About CLOAK</h2>
+        <p>Computer vision principles, modular Python architecture, limitations, and engineering roadmap.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card glass">
+          <h3>Problem Statement</h3>
+          <p>
+            Optical invisibility in real-time video requires accurately separating a moving target
+            garment from complex indoor lighting and replacing only those exact pixels with a
+            clean static background—without leaving jagged halos, flicker, or false cutouts across
+            skin tones and furniture.
+          </p>
+        </article>
+
+        <article class="about-card glass">
+          <h3>Computer Vision Algorithm</h3>
+          <ol class="clean-list">
+            <li><strong>Median Scene Stabilization:</strong> Averages out sensor noise across 25 calibration frames.</li>
+            <li><strong>HSV Segmentation:</strong> Converts RGB/BGR into Hue, Saturation, and Value so fabric folds remain detectable despite brightness changes.</li>
+            <li><strong>Dual-Range Red Handling:</strong> Combines Hue <code>[0..10]</code> and <code>[170..179]</code> to capture red's wrap-around on OpenCV's 0–179 hue wheel.</li>
+            <li><strong>Morphological Filtering:</strong> Elliptical opening removes isolated noise speckles; closing seals interior cloth pinholes.</li>
+            <li><strong>Feathered Alpha Compositing:</strong> Computes <code>live + alpha * (bg - live)</code> for smooth, natural transitions.</li>
+          </ol>
+        </article>
+
+        <article class="about-card glass full-span">
+          <h3>Modular System Architecture</h3>
+          <div class="arch-flow">
+            <div class="arch-node"><strong>camera.py</strong><span>DirectShow / OpenCV Capture</span></div>
+            <span class="arch-arrow">&rarr;</span>
+            <div class="arch-node"><strong>background.py</strong><span>25-Frame Median Model</span></div>
+            <span class="arch-arrow">&rarr;</span>
+            <div class="arch-node"><strong>cloak_detection.py</strong><span>HSV Dual-Range Masking</span></div>
+            <span class="arch-arrow">&rarr;</span>
+            <div class="arch-node"><strong>mask_processing.py</strong><span>Morphology + MediaPipe</span></div>
+            <span class="arch-arrow">&rarr;</span>
+            <div class="arch-node"><strong>invisibility.py</strong><span>Alpha Compositor</span></div>
+            <span class="arch-arrow">&rarr;</span>
+            <div class="arch-node"><strong>recorder.py &amp; app.py</strong><span>MP4/PNG &amp; FastAPI UI</span></div>
+          </div>
+        </article>
+
+        <article class="about-card glass">
+          <h3>Technologies Used</h3>
+          <div class="tech-tags">
+            <span class="tech-tag">Python 3.11+</span>
+            <span class="tech-tag">OpenCV (cv2)</span>
+            <span class="tech-tag">NumPy</span>
+            <span class="tech-tag">FastAPI &amp; Uvicorn</span>
+            <span class="tech-tag">MediaPipe (Optional)</span>
+            <span class="tech-tag">HTML5 / CSS3 / Vanilla JS</span>
+          </div>
+        </article>
+
+        <article class="about-card glass">
+          <h3>Limitations &amp; Future Scope</h3>
+          <ul class="clean-list">
+            <li><strong>Static Camera Assumption:</strong> Camera shake or moving background objects invalidate the calibrated scene until recalibrated.</li>
+            <li><strong>Auto-Exposure Drift:</strong> Sudden room lighting shifts can expose subtle boundary contrast between live and calibrated frames.</li>
+            <li><strong>Future Enhancements:</strong> Dynamic adaptive background updating, optical-flow alignment, and neural matting (e.g., SAM2 / MODNet) for arbitrary cloth patterns.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

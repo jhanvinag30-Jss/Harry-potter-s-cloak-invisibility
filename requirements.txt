@@ -1,0 +1,15 @@
+# Core Computer Vision & Numerical Processing
+opencv-python>=4.9.0
+numpy>=1.26.0
+
+# Web Backend & Real-Time Streaming
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+
+# Optional Advanced Person Segmentation (pure OpenCV works without this)
+# Uncomment if using Python 3.11 / 3.12 with MediaPipe support:
+# mediapipe>=0.10.14
+
+# Development & Automated Testing
+pytest>=8.0.0
